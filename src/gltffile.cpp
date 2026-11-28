@@ -2,6 +2,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/mat4x4.hpp>
 #include "fx/gltf.h"
+#include "Support/load_record.h"
 #include "src/glm_iostream.hpp"
 #include <iostream>
 #include <climits>
@@ -23,14 +24,15 @@ static void EvaluateVertices(gltfFile * This, fx::gltf::Document & doc, int acce
 static glm::mat4 GetMatrix(std::array<float, 3> const& translation, std::array<float, 4> const& rotation, std::array<float, 3> scaling);
 
 
-void gltfFile::LoadItUp()
+bool gltfFile::LoadItUp(load_record & record)
 {
-	if(!doesExist()) return;
+	if(!doesExist()) return true;
 
-	fx::gltf::Document doc;
-
-	if(isBinaryFile())	doc = fx::gltf::LoadFromBinary(path);
-	else				doc = fx::gltf::LoadFromText(path);
+	std::optional<fx::gltf::Document> loaded = isBinaryFile()
+		? fx::gltf::LoadFromBinary(path, record)
+		: fx::gltf::LoadFromText(path, record);
+	if(!loaded) return false;
+	fx::gltf::Document & doc = *loaded;
 
 	if((uint32_t)doc.scene < doc.scenes.size())
 	{
@@ -46,6 +48,7 @@ void gltfFile::LoadItUp()
 		for(auto & mesh : doc.meshes)
 			EvaluateMesh(this, doc, mesh);
 	}
+	return true;
 }
 
 bool gltfFile::isBinaryFile() const
@@ -156,7 +159,7 @@ static void EvaluateVertices(gltfFile * This, fx::gltf::Document & doc, int acce
 	if(buffer.data.size() < bufferView.byteOffset + bufferView.byteLength + accessor.byteOffset)
 		throw std::runtime_error("gltf file bufferView has bad offset");
 
-	uint8_t const* ptr = &buffer.data[bufferView.byteOffset + accessor.byteOffset];
+	std::byte const* ptr = &buffer.data[bufferView.byteOffset + accessor.byteOffset];
 
 	auto start = This->vertices.size();
 	This->vertices.resize(This->vertices.size() + accessor.count);

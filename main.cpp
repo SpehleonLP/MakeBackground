@@ -7,6 +7,7 @@
 #include "src/generatenormals.h"
 #include "src/generateocclusion.h"
 #include "src/gltffile.h"
+#include "Support/load_record.h"
 #include <glm/vec2.hpp>
 #include <optional>
 #include <sstream>
@@ -170,7 +171,13 @@ int main(int argc, char *argv[])
 		&& bg.moreRecent(gltfShadow))
 			return 0;*/
 
-		gltfShadow.LoadItUp();
+		load_record shadowRecord{.who = "MakeBackground", .why = "the background's shadow volume", .name = "ShadowVolume", .where = "ShadowVolume.glb"};
+		bool const shadowRead = gltfShadow.LoadItUp(shadowRecord);
+		std::string const shadowReport = FormatLoadRecord(shadowRecord);
+		if(!shadowReport.empty())
+			std::cerr << shadowReport << '\n';
+		if(!shadowRead)
+			return 1;
 		gltfShadow.Compress();
 
 		bg.base_color.SetFile(BaseColor);

@@ -4,6 +4,8 @@
 #include "filebase.h"
 #include <vector>
 
+struct load_record;
+
 class gltfFile : public FileBase
 {
 public:
@@ -13,7 +15,8 @@ public:
 	void clear() { vertices.clear(); indices.clear(); }
 	bool isBinaryFile() const;
 
-	void LoadItUp();
+	// False when the file exists but is not a glTF this can read; the record says why.
+	bool LoadItUp(load_record & record);
 	void Compress();
 
 	std::vector<glm::vec3>  vertices;

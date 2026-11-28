@@ -1,7 +1,10 @@
 
 CONFIG -= qt
 
-CONFIG += c++14
+CONFIG += c++2a
+
+# fx-gltf and the Schema reader it is built on come from the enclosing tree.
+ENGINE_ROOT = $$PWD/../..
 
 # You can also make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
@@ -9,16 +12,19 @@ CONFIG += c++14
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 INCLUDEPATH += \
+	$$ENGINE_ROOT/ThirdParty/fx-gltf/src \
+	$$ENGINE_ROOT/ThirdParty \
+	$$ENGINE_ROOT/ThirdParty/loguru \
+	$$ENGINE_ROOT/Spehleon/lib \
 	/mnt/Passport/Libraries/squish-1.11 \
 	/mnt/Passport/Libraries/glfw-3.3/include/ \
 	/mnt/Passport/Libraries/nativefiledialog/src/include/ \
 	/mnt/Passport/Libraries/Boxer/include/ \
 	/mnt/Passport/Libraries/fx-gltf/test/thirdparty/ \
 	/mnt/Passport/Libraries/basis_universal/ \
-	/mnt/Passport/Libraries/fx-gltf/src/ \
 	/mnt/Passport/Libraries/
 
-LIBS += -pthread -lpng \
+LIBS += -pthread -ldl -lpng \
 	-L"/mnt/Passport/Libraries/squish-1.11" -lsquish \
 	-L\"/mnt/Passport/Libraries/lz4/build/cmake\" -llz4 \
 	`pkg-config --libs gtk+-3.0`
@@ -28,7 +34,26 @@ QMAKE_CFLAGS += `pkg-config --cflags gtk+-3.0`
 
 SOURCES += \
     /mnt/Passport/Libraries/Boxer/src/boxer_linux.cpp \
-    /mnt/Passport/Libraries/fx-gltf/src/fx/gltf.cpp \
+    $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf.cpp \
+    $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf_tables.cpp \
+    $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf_validate.cpp \
+    $$ENGINE_ROOT/ThirdParty/yyjson/src/yyjson.c \
+    $$ENGINE_ROOT/ThirdParty/tinycbor/src/cborencoder.c \
+    $$ENGINE_ROOT/ThirdParty/tinycbor/src/cborencoder_close_container_checked.c \
+    $$ENGINE_ROOT/ThirdParty/tinycbor/src/cborencoder_float.c \
+    $$ENGINE_ROOT/ThirdParty/tinycbor/src/cborerrorstrings.c \
+    $$ENGINE_ROOT/ThirdParty/tinycbor/src/cborparser.c \
+    $$ENGINE_ROOT/ThirdParty/tinycbor/src/cborparser_float.c \
+    $$ENGINE_ROOT/ThirdParty/tinycbor/src/cborvalidation.c \
+    $$ENGINE_ROOT/Spehleon/lib/Json/json_document.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/Schema/schema_cbor.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/Schema/schema_json.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/Schema/schema_raw.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/Schema/schema_read.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/Schema/schema_write.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/Support/load_record.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/Support/strings.cpp \
+    $$ENGINE_ROOT/ThirdParty/loguru/loguru.cpp \
     /mnt/Passport/Libraries/nativefiledialog/src/nfd_common.c \
     /mnt/Passport/Libraries/nativefiledialog/src/nfd_gtk.c \
     main.cpp \
@@ -49,7 +74,7 @@ SOURCES += \
     src/png_file.cpp
 
 HEADERS += \
-    /mnt/Passport/Libraries/fx-gltf/src/fx/gltf.h \
+    $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf.h \
     /mnt/Passport/Libraries/fx-gltf/test/thirdparty/nlohmann/json.hpp \
     /mnt/Passport/Libraries/nativefiledialog/src/common.h \
     /mnt/Passport/Libraries/nativefiledialog/src/include/nfd.h \

@@ -3,6 +3,7 @@
 #include "bg_type.h"
 #include "png_file.h"
 #include <glm/vec2.hpp>
+#include <array>
 #include <memory>
 
 class PngFile;
