@@ -159,7 +159,7 @@ static void EvaluateVertices(gltfFile * This, fx::gltf::Document & doc, int acce
 	if(buffer.data.size() < bufferView.byteOffset + bufferView.byteLength + accessor.byteOffset)
 		throw std::runtime_error("gltf file bufferView has bad offset");
 
-	std::byte const* ptr = &buffer.data[bufferView.byteOffset + accessor.byteOffset];
+	uint8_t const* ptr = &buffer.data[bufferView.byteOffset + accessor.byteOffset];
 
 	auto start = This->vertices.size();
 	This->vertices.resize(This->vertices.size() + accessor.count);
