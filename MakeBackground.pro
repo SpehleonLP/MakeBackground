@@ -16,7 +16,7 @@ INCLUDEPATH += \
 	$$ENGINE_ROOT/ThirdParty \
 	$$ENGINE_ROOT/ThirdParty/loguru \
 	$$ENGINE_ROOT/Spehleon/lib \
-	/mnt/Passport/Libraries/squish-1.11 \
+	$$ENGINE_ROOT/ThirdParty/squish \
 	/mnt/Passport/Libraries/glfw-3.3/include/ \
 	/mnt/Passport/Libraries/nativefiledialog/src/include/ \
 	/mnt/Passport/Libraries/Boxer/include/ \
@@ -25,14 +25,31 @@ INCLUDEPATH += \
 	/mnt/Passport/Libraries/
 
 LIBS += -pthread -ldl -lpng \
-	-L"/mnt/Passport/Libraries/squish-1.11" -lsquish \
 	-L\"/mnt/Passport/Libraries/lz4/build/cmake\" -llz4 \
 	`pkg-config --libs gtk+-3.0`
 
 QMAKE_CXXFLAGS += `pkg-config --cflags gtk+-3.0`
 QMAKE_CFLAGS += `pkg-config --cflags gtk+-3.0`
 
+# The engine's vendored squish, scalar like the engine's own build (cmake/sources_squish.cmake).
+DEFINES += SQUISH_USE_SSE=0
+
 SOURCES += \
+    $$ENGINE_ROOT/ThirdParty/squish/alpha.cpp \
+    $$ENGINE_ROOT/ThirdParty/squish/clusterfit.cpp \
+    $$ENGINE_ROOT/ThirdParty/squish/colourblock.cpp \
+    $$ENGINE_ROOT/ThirdParty/squish/colourfit.cpp \
+    $$ENGINE_ROOT/ThirdParty/squish/colourset.cpp \
+    $$ENGINE_ROOT/ThirdParty/squish/maths.cpp \
+    $$ENGINE_ROOT/ThirdParty/squish/rangefit.cpp \
+    $$ENGINE_ROOT/ThirdParty/squish/singlecolourfit.cpp \
+    $$ENGINE_ROOT/ThirdParty/squish/squish.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/fs/errors.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/fs/list.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/fs/native_posix.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/fs/native_win32.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/fs/ops.cpp \
+    $$ENGINE_ROOT/Spehleon/lib/fs/path.cpp \
     /mnt/Passport/Libraries/Boxer/src/boxer_linux.cpp \
     $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf.cpp \
     $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf_tables.cpp \
