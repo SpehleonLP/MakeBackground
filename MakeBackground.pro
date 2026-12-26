@@ -17,15 +17,12 @@ INCLUDEPATH += \
 	$$ENGINE_ROOT/ThirdParty/loguru \
 	$$ENGINE_ROOT/Spehleon/lib \
 	$$ENGINE_ROOT/ThirdParty/squish \
-	/mnt/Passport/Libraries/glfw-3.3/include/ \
-	/mnt/Passport/Libraries/nativefiledialog/src/include/ \
-	/mnt/Passport/Libraries/Boxer/include/ \
-	/mnt/Passport/Libraries/fx-gltf/test/thirdparty/ \
-	/mnt/Passport/Libraries/basis_universal/ \
-	/mnt/Passport/Libraries/
+	$$ENGINE_ROOT/ThirdParty/nativefiledialog/src/include/ \
+	$$ENGINE_ROOT/ThirdParty/Boxer/include/ \
+	$$ENGINE_ROOT/ThirdParty/fx-gltf/test/thirdparty/
 
 LIBS += -pthread -ldl -lpng \
-	-L\"/mnt/Passport/Libraries/lz4/build/cmake\" -llz4 \
+	-L\"$$ENGINE_ROOT/ThirdParty/lz4/build/cmake\" -llz4 \
 	`pkg-config --libs gtk+-3.0`
 
 QMAKE_CXXFLAGS += `pkg-config --cflags gtk+-3.0`
@@ -50,7 +47,7 @@ SOURCES += \
     $$ENGINE_ROOT/Spehleon/lib/fs/native_win32.cpp \
     $$ENGINE_ROOT/Spehleon/lib/fs/ops.cpp \
     $$ENGINE_ROOT/Spehleon/lib/fs/path.cpp \
-    /mnt/Passport/Libraries/Boxer/src/boxer_linux.cpp \
+    $$ENGINE_ROOT/ThirdParty/Boxer/src/boxer_linux.cpp \
     $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf.cpp \
     $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf_tables.cpp \
     $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf_validate.cpp \
@@ -71,8 +68,8 @@ SOURCES += \
     $$ENGINE_ROOT/Spehleon/lib/Support/load_record.cpp \
     $$ENGINE_ROOT/Spehleon/lib/Support/strings.cpp \
     $$ENGINE_ROOT/ThirdParty/loguru/loguru.cpp \
-    /mnt/Passport/Libraries/nativefiledialog/src/nfd_common.c \
-    /mnt/Passport/Libraries/nativefiledialog/src/nfd_gtk.c \
+    $$ENGINE_ROOT/ThirdParty/nativefiledialog/src/nfd_common.c \
+    $$ENGINE_ROOT/ThirdParty/nativefiledialog/src/nfd_gtk.c \
     main.cpp \
     src/alphafile.cpp \
     src/backgroundexception.cpp \
@@ -92,11 +89,11 @@ SOURCES += \
 
 HEADERS += \
     $$ENGINE_ROOT/ThirdParty/fx-gltf/src/fx/gltf.h \
-    /mnt/Passport/Libraries/fx-gltf/test/thirdparty/nlohmann/json.hpp \
-    /mnt/Passport/Libraries/nativefiledialog/src/common.h \
-    /mnt/Passport/Libraries/nativefiledialog/src/include/nfd.h \
-    /mnt/Passport/Libraries/nativefiledialog/src/nfd_common.h \
-    /mnt/Passport/Libraries/nativefiledialog/src/simple_exec.h \
+    $$ENGINE_ROOT/ThirdParty/fx-gltf/test/thirdparty/nlohmann/json.hpp \
+    $$ENGINE_ROOT/ThirdParty/nativefiledialog/src/common.h \
+    $$ENGINE_ROOT/ThirdParty/nativefiledialog/src/include/nfd.h \
+    $$ENGINE_ROOT/ThirdParty/nativefiledialog/src/nfd_common.h \
+    $$ENGINE_ROOT/ThirdParty/nativefiledialog/src/simple_exec.h \
     src/UniqueCPtr.h \
     src/alphafile.h \
     src/backgroundexception.h \
@@ -123,4 +120,4 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 DISTFILES += \
-	/mnt/Passport/Libraries/nativefiledialog/src/nfd_cocoa.m
+	$$ENGINE_ROOT/ThirdParty/nativefiledialog/src/nfd_cocoa.m
